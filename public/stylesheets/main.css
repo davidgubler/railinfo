@@ -13,6 +13,8 @@ button.navbar-toggler {
 
 nav#sidebarMenu {
     background-color: #f4f4f4 !important;
+    position: fixed;
+    z-index: 99;
 }
 
 nav a.active {

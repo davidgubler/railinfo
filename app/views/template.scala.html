@@ -44,8 +44,8 @@
 
     <div class="container-fluid">
         <div class="row">
-            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse pt-3">
-                <ul class="nav flex-column">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <ul class="nav flex-column pt-3 pb-3">
                     <li class="nav-item has-submenu">
                         <a href="@routes.TimetableController.index(gtfs.getCode)" class="nav-link @if(request.path.startsWith("/" + gtfs.getCode + "/timetable")){active}">Timetable</a>
                     </li>
