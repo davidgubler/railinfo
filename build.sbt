@@ -13,3 +13,6 @@ libraryDependencies ++= Seq(
   "dev.morphia.morphia" % "morphia-core" % "2.4.14",
   "commons-codec" % "commons-codec" % "1.15"
 )
+
+gzip / includeFilter := "*.css" || "*.js"
+pipelineStages := Seq(digest, gzip)
