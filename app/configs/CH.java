@@ -61,7 +61,7 @@ public class CH extends GtfsConfig {
 
     @Override
     public String getDownloadUrl() {
-        return "https://data.opentransportdata.swiss/dataset/timetable-2025-gtfs2020/permalink";
+        return "https://data.opentransportdata.swiss/dataset/timetable-2027-gtfs2020/permalink";
     }
 
     @Override
@@ -76,10 +76,18 @@ public class CH extends GtfsConfig {
 
     @Override
     public String extractBaseId(String stopId) {
-        String baseId = stopId.split(":")[0];
-        // base ID can contain stuff like "Parent" or "P"
-        baseId = baseId.replaceAll("[^0-9]", "");
-        return baseId;
+        String[] split = stopId.split(":");
+        // Locations in Switzerland use the format "...:sloid:$BASEID:..."
+        for (int i = 0; i < split.length - 1; i++) {
+            if ("sloid".equals(split[i])) {
+                if (split[i+1].endsWith("_gen")) {
+                    return split[i+1].substring(0, split[i+1].length() - 4);
+                }
+                return split[i+1];
+            }
+        }
+        // Locations outside Switzerland use older formats
+        return split[0].replaceAll("[^0-9]", "");
     }
 
     @Override
